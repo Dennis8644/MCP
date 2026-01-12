@@ -1,0 +1,16 @@
+applications:
+  - name: idt-henkel-tum-mcp-server
+    memory: 2GB
+    disk_quota: 2GB
+    instances: 1
+    buildpacks:
+      - python_buildpack
+    command: python server/my_server.py
+    random-route: false
+    health-check-type: port
+    env:
+      TRANSPORT: "streamable-http"
+      HOST: "0.0.0.0"
+      MCP_AUTH_TOKEN: "HENKELxTUMxSAP"
+      PUBLIC_BASE_URL: "https://idt-henkel-tum-mcp-server-impressive-klipspringer-sa.cfapps.us10-001.hana.ondemand.com"
+
