@@ -11,6 +11,5 @@ applications:
     env:
       TRANSPORT: "streamable-http"
       HOST: "0.0.0.0"
-      MCP_AUTH_TOKEN: "HENKELxTUMxSAP"
       PUBLIC_BASE_URL: "https://idt-henkel-tum-mcp-server-impressive-klipspringer-sa.cfapps.us10-001.hana.ondemand.com"
 
