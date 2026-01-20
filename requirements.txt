@@ -1,1 +1,4 @@
+duckdb
 fastmcp
+numpy
+pandas>=2.0

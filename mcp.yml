@@ -1,0 +1,6 @@
+version: 1
+
+services:
+  - id: idt-henkel
+    type: python
+    command: python -m mcp_henkel.app

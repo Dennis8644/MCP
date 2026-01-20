@@ -1,6 +1,6 @@
 import os
 
-BASE_URL = os.environ["PUBLIC_BASE_URL"]
-PORT = int(os.environ["PORT"])
-HOST = os.environ["HOST"]
+BASE_URL = os.environ.get("PUBLIC_BASE_URL", "")
+PORT = int(os.environ.get("PORT","8000"))
+HOST = os.environ.get("HOST")
 TRANSPORT = os.environ.get("TRANSPORT")

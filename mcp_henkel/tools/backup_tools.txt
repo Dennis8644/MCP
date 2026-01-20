@@ -1,0 +1,41 @@
+
+@mcp.tool()
+def get_files_list():
+    return [p.name for p in CSV_PATH.glob("*.csv")]
+
+
+@mcp.tool()
+def get_schema(filename: str):
+    path = CSV_PATH / filename
+    with path.open("r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        return list(reader.fieldnames)
+
+
+@mcp.tool()
+def select_rows(
+        filename: str,
+        where_col: str | None = None,
+        where_val: str | None = None,
+        columns: list[str] | None = None,
+        limit: int = 50,
+):
+    path = CSV_PATH / filename
+    out = []
+
+    with path.open("r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+
+        for row in reader:
+            if where_col and where_val:
+                if row.get(where_col) != where_val:
+                    continue
+
+            if columns:
+                row = {k: row[k] for k in columns if k in row}
+
+            out.append(row)
+            if len(out) >= limit:
+                break
+
+    return out

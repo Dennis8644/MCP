@@ -1,11 +1,11 @@
 applications:
   - name: idt-henkel-tum-mcp-server
-    memory: 2GB
+    memory: 1GB
     disk_quota: 2GB
     instances: 1
     buildpacks:
       - python_buildpack
-    command: python server/my_server.py
+    command: python -m mcp_henkel.app
     random-route: false
     health-check-type: port
     env:
