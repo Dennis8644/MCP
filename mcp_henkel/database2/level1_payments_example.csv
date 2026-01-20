@@ -1,0 +1,7 @@
+payment_id,payment_date,payer_name,kunnr,amount_eur,currency,verwendungszweck,extracted_ref,ref_digits
+P-1001,2026-01-10,Müller GmbH,1000001,15420.5,EUR,Zahlung RE234567,RE234567,234567
+P-1002,2026-01-11,Becker Vertriebs AG,1000002,45200.0,EUR,Invoice 345678 Thank you,345678,345678
+P-1003,2026-01-12,Schmidt Cleaning Services,1000003,3190.0,EUR,Rechnung 456789 (abzgl. 10 EUR Gebühr),RE456789,456789
+P-1004,2026-01-12,Klein IT Solutions,1000004,8750.0,EUR,RE234568,RE234568,234568
+P-1005,2026-01-13,Weber Logistik KG,1000005,10000.0,EUR,Zahlung ohne Referenz,,
+P-1006,2026-01-13,Müller GmbH,1000001,15410.5,EUR,RE234567,RE234567,234567

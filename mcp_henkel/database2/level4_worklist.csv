@@ -1,0 +1,7 @@
+payment_id,payment_date,payer_name,kunnr,amount_eur,currency,verwendungszweck,open_invoice_count,avg_open_invoice_amount,total_open_amount,payment_day,median_payment_day,payment_day_fit,top3_invoices,top3_confidences,top3_diff_pct,closest_invoice_by_amount,closest_due_date,amount_gap_to_closest,fee_hint,combo_match_invoices,recommendation,risk_flag
+P-1001,2026-01-10,Müller GmbH,1000001,15420.5,EUR,Zahlung RE234567,1.0,15420.5,15420.5,10,11.5,HIGH,RE234567,100,0.0,RE234567,2026-01-14,0.0,,,USE_LEVEL3_TOP_SUGGESTION,MEDIUM
+P-1002,2026-01-11,Becker Vertriebs AG,1000002,45200.0,EUR,Invoice 345678 Thank you,1.0,45200.0,45200.0,11,11.0,HIGH,345678,100,0.0,345678,2026-01-19,0.0,,,USE_LEVEL3_TOP_SUGGESTION,MEDIUM
+P-1003,2026-01-12,Schmidt Cleaning Services,1000003,3190.0,EUR,Rechnung 456789 (abzgl. 10 EUR Gebühr),1.0,3200.0,3200.0,12,12.0,HIGH,456789,100,0.31,456789,2026-01-10,-10.0,LIKELY_BANK_FEE_10,,USE_LEVEL3_TOP_SUGGESTION,LOW
+P-1004,2026-01-12,Klein IT Solutions,1000004,8750.0,EUR,RE234568,1.0,8750.0,8750.0,12,12.0,HIGH,RE234568,100,0.0,RE234568,2025-12-30,0.0,,,USE_LEVEL3_TOP_SUGGESTION,MEDIUM
+P-1005,2026-01-13,Weber Logistik KG,1000005,10000.0,EUR,Zahlung ohne Referenz,,,,13,13.0,HIGH,,,,,,,,,NO_OPEN_ITEMS_FOR_CUSTOMER,HIGH
+P-1006,2026-01-13,Müller GmbH,1000001,15410.5,EUR,RE234567,1.0,15420.5,15420.5,13,11.5,HIGH,RE234567,100,0.06,RE234567,2026-01-14,-10.0,LIKELY_BANK_FEE_10,,USE_LEVEL3_TOP_SUGGESTION,LOW

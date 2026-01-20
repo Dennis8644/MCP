@@ -1,0 +1,5 @@
+payment_id,payment_date,payer_name,kunnr,amount_eur,currency,verwendungszweck
+L2-P-3001,2026-01-06,Alpha Handel GmbH,2000001,500.0,EUR,Zahlung Januar
+L2-P-3002,2026-01-10,Beta Logistics AG,2000002,845.3,EUR,Danke
+L2-P-3003,2026-01-03,Gamma Services KG,2000003,250.0,EUR,Sammelzahlung
+L2-P-3004,2026-01-12,Delta Retail GmbH,2000004,1200.0,EUR,Ohne Referenz
