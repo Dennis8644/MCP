@@ -1,3 +1,6 @@
+import duckdb
+from typing import Any, Dict
+from mcp_henkel.resources.resources import CSV_PATH
 from mcp_henkel.server.mcp_server import mcp
 from typing import Any, Dict, List, Optional
 import httpx
@@ -37,7 +40,8 @@ def web_get_latest_doc_meta() -> Dict[str, Any]:
     # neuestes created_at
     latest = max(
         docs,
-        key=lambda d: _parse_created_at(d.get("created_at", "1970-01-01T00:00:00Z")),
+        key=lambda d: _parse_created_at(
+            d.get("created_at", "1970-01-01T00:00:00Z")),
     )
     return latest
 
@@ -77,11 +81,6 @@ def web_patch_doc(doc_id: str, data: Dict[str, Any]) -> Dict[str, Any]:
     r.raise_for_status()
     return r.json()
 
-
-from mcp_henkel.server.mcp_server import mcp
-from mcp_henkel.resources.resources import CSV_PATH
-from typing import Any, Dict
-import duckdb
 
 OPEN_CUSTOMERS_CSV = CSV_PATH.glob("open_customer_data.csv")
 
@@ -125,12 +124,13 @@ def execute_csv_sql_on_open_customer_data(sql: str) -> List[Dict[str, Any]]:
             #    We force HEADER and DELIMITER ',' to ensure standard CSV format.
             con.execute(f"COPY t TO '{p}' (HEADER, DELIMITER ',')")
 
-            logger.info("execute_csv_sql: write-back completed for file=%s", file)
-            return [{"status": "success", "file": file}]
+            logger.info("execute_csv_sql: write-back completed")
+            return [{"status": "success"}]
         else:
             # Read-only path (no write-back needed)
             rows = con.execute(sql).fetchdf()
-            logger.info("execute_csv_sql: read completed rows=%d done", len(rows))
+            logger.info(
+                "execute_csv_sql: read completed rows=%d done", len(rows))
             return rows.to_dict(orient="records")
 
     except Exception as e:
