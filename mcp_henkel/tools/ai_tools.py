@@ -87,7 +87,7 @@ OPEN_CUSTOMERS_CSV = CSV_PATH.glob("open_customer_data.csv")
 
 
 @mcp.tool()
-def execute_csv_sql(file: str, sql: str) -> List[Dict[str, Any]]:
+def execute_csv_sql_on_open_customer_data(sql: str) -> List[Dict[str, Any]]:
     """
     Execute a SQL query (Read OR Write) on a CSV file using DuckDB.
 
@@ -95,22 +95,14 @@ def execute_csv_sql(file: str, sql: str) -> List[Dict[str, Any]]:
     - SELECT: Returns the rows.
     - UPDATE/INSERT/DELETE: Modifies the data and OVERWRITES the original CSV file.
 
-    WARNING: This is destructive. Write operations immediately overwrite the file.
-
     Args:
-        file: CSV filename inside CSV_PATH.
         sql: SQL statement referencing `t`.
 
     Returns:
         Query result as a list of dictionaries. For write operations, returns an empty list
         or a confirmation message.
     """
-    logger.info("execute_csv_sql: start file=%s", file)
-
-    path = CSV_PATH / file
-    if not path.exists():
-        raise FileNotFoundError(f"File not found: {file}")
-
+    path = CSV_PATH
     p = str(path).replace("'", "''")
     con = duckdb.connect(database=":memory:")
 
@@ -138,7 +130,7 @@ def execute_csv_sql(file: str, sql: str) -> List[Dict[str, Any]]:
         else:
             # Read-only path (no write-back needed)
             rows = con.execute(sql).fetchdf()
-            logger.info("execute_csv_sql: read completed rows=%d", len(rows))
+            logger.info("execute_csv_sql: read completed rows=%d done", len(rows))
             return rows.to_dict(orient="records")
 
     except Exception as e:
